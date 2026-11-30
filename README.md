@@ -142,11 +142,15 @@ MCG measures the effective complementary improvement provided by the fused repre
 
 The code represents this chain as MI-guided redundancy suppression -> fused representation -> complementary gain. Cross-attention and MI-guided importance updating produce modality-aware representations. mcg_components_from_fusion_chain() estimates redundant overlap and reports the residual complementary gain of the fused representation over the single-modality/redundancy baseline.
 
+The fused and single-modality representations are aligned in a shared feature space before comparison. The tabulated MCG measures how much better the fused representation matches the joint modality anchor than the two modalities match each other. Thus, its reference term is cross-modal overlap, rather than the cosine self-similarity of a feature vector. The latter equals one and would not yield a positive gain. 
+
 ### 7.3 Robustness@Missing-Modality (R@MM)
 
 R@MM evaluates normalized robustness retention when one sensing modality is unavailable. The implementation follows a missing-modality evaluation path rather than only reporting the final classification score.
 
 During evaluation, one modality can be replaced by a missing input, and missing_modality_evaluation() reports accuracy retention, confidence retention, feature-response stability, and the final R@MM score. The final value is computed as the normalized retention of the missing-modality setting relative to the full-modality setting.
+
+The feature-removal ablation in Table IV and the missing-input evaluation in Table X are different interventions on the same data groups. Table IV reports classification accuracy after removing an encoded modality feature. Table X evaluates absence of a modality at the input and reports the operational R@MM score, which combines accuracy retention, confidence retention, and feature-response stability as implemented in `missing_modality_evaluation()`. The accuracy ratio in the paper describes the accuracy-retention component; the Table IV ablation accuracies are not inputs to the Table X score.
 
 ### 7.4 Inference Time and Samples/s
 
