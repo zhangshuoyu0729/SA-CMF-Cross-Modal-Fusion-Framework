@@ -150,7 +150,7 @@ R@MM evaluates normalized robustness retention when one sensing modality is unav
 
 During evaluation, one modality can be replaced by a missing input, and missing_modality_evaluation() reports accuracy retention, confidence retention, feature-response stability, and the final R@MM score. The final value is computed as the normalized retention of the missing-modality setting relative to the full-modality setting.
 
-The feature-removal ablation in Table IV and the missing-input evaluation in Table X are different interventions on the same data groups. Table IV reports classification accuracy after removing an encoded modality feature. Table X evaluates absence of a modality at the input and reports the operational R@MM score, which combines accuracy retention, confidence retention, and feature-response stability as implemented in `missing_modality_evaluation()`. The accuracy ratio in the paper describes the accuracy-retention component; the Table IV ablation accuracies are not inputs to the Table X score.
+The feature-removal ablation in Table IV and the missing-input evaluation in Table X are different interventions on the same data groups. Table IV reports classification accuracy after removing an encoded modality feature. Table X evaluates absence of a modality at the input and reports the operational R@MM score, which combines accuracy retention, confidence retention, and feature-response stability as implemented in missing_modality_evaluation(). The accuracy ratio in the paper describes the accuracy-retention component; the Table IV ablation accuracies are not inputs to the Table X score.
 
 ### 7.4 Inference Time and Samples/s
 
